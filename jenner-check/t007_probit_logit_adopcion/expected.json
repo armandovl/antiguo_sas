@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-13T09:19:39.126563Z",
+  "_captured_run_id": "r_f125699c3f7643be8b7e432660a3a407",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ADOPCION has 33 observations and 4 variables.",
+    "NOTE: PROCEDURE REG used (Total process time):",
+    "NOTE: The data set WORK.PRONOSTICOS has 33 observations and 6 variables.",
+    "NOTE: PROCEDURE PLOT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,704 @@
+                                             MODELO LINEAL DE PROBABILIDAD         09:19 Sunday, December 13, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: Adopta                                               
+
+                                  Number of Observations Read                       33
+                                  Number of Observations Used                       31
+                                  Number of Observations with Missing Values         2
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2   1.87258   0.93629      4.47    0.0207
+                           Error                  28   5.86936   0.20962                    
+                           Corrected Total        30   7.74194                              
+
+                               Root MSE             0.45784    R-Square            0.2419
+                               Dependent Mean       0.51613    Adj R-Sq            0.1877
+                               Coeff Var           88.70700
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    0.11938   0.16507      0.72    0.4756
+                              Credito           1    0.14676   0.20717      0.71    0.4846
+                              hectarea          1    0.01885   0.00964      1.96    0.0606
+
+                        MODELO LINEAL: Gráfica de  pronosticados para explorar rango de valores                        2
+                                                                                   09:19 Sunday, December 13, 2026
+
+                                    Plot of Pronosticados*id.  Symbol used is '*'.                                    
+
+1.2 +                                                                                                                 
+    |   *                                                                                                             
+    |      *                                                                                                          
+  1 +                                                                                          *                      
+    |                    *    *                                                                                       
+    |                                                                                                                 
+0.8 +                                                                                                                 
+    |                                                                                                                 
+    |        *  *  *  *    *                                                                                          
+0.6 +                                       *          *                                                              
+    |                               *  * *           *    *                                                           
+    |                            *                                                                                    
+0.4 +                                                                                                                 
+    |                                          *  *          *  *             *  * *  *     *    *                    
+    |                                                              * *     *                                          
+0.2 +                                                                   *                                             
+    |                                                                                    *                            
+    |                                                                                                                 
+  0 +                                                                                                                 
+    ++---------------------------+---------------------------+---------------------------+---------------------------+
+      0                          10                          20                          30                          40
+                                                             id
+
+
+                     REGRESIÓN LOGISTICA EN UN PROCESO DE ADOPCIÓN DE INNOVACIÓN: solo con crédito                     3
+                                                                                   09:19 Sunday, December 13, 2026
+                                                        Crédito
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.ADOPCION   
+                                      Response Variable          Adopta          
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        33
+                                         Number of Observations Used        31
+
+                                                    Response Profile            
+                                           Probability modeled is Adopta='1'    
+
+                                        Ordered Value  Adopta    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      16
+                                                    2  0                      15
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                44.943                    42.504
+                                  SC                 46.377                    45.372
+                                  -2 Log L           42.943                    38.504
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      4.4386         1      0.0351
+                                   Score                 4.2880         1      0.0384
+                                   Wald                  3.9988         1      0.0455
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.5390          0.4756           1.2844      0.2571     0.583
+                  Credito           1    1.6376          0.8189           3.9988      0.0455     5.143
+
+                                                  Odds Ratio Estimates                
+
+                                                            95% Wald Confidence Limits
+                                  Effect    Point Estimate                            
+                                  --------  --------------  ------------  ------------
+                                  Credito            5.143         1.033        25.602
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      45.0  Somers' D     0.362
+                             Percent Discordant       8.8  Gamma         0.674
+                             Percent Tied            46.2  Tau-a         0.187
+                             Pairs                    240  c             0.681
+
+                                  Odds Ratio Estimates and Wald Confidence Intervals 
+
+                                                                95% Confidence Limits
+                                  Effect        Unit  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Credito     1.0000     5.143       1.033     25.602
+
+                                REGRESIÓN LOGISTICA:  ANALISIS DE LA CALIDAD DEL MODELO                                4
+                                                                                   09:19 Sunday, December 13, 2026
+
+                 Obs    id    Adopta    Credito    hectarea    _LEVEL_      phat       lcl        ucl
+
+                   1     1       1         1          45          1       0.75000    0.44818    0.91723
+                   2     2       1         1          44          1       0.75000    0.44818    0.91723
+                   3     3       1         1          23          1       0.75000    0.44818    0.91723
+                   4     4       1         1          22          1       0.75000    0.44818    0.91723
+                   5     5       1         1          21          1       0.75000    0.44818    0.91723
+                   6     6       1         1          23          1       0.75000    0.44818    0.91723
+                   7     7       1         1          34          1       0.75000    0.44818    0.91723
+                   8     8       1         1          23          1       0.75000    0.44818    0.91723
+                   9     9       1         1          34          1       0.75000    0.44818    0.91723
+                  10    10       0         1          11          1       0.75000    0.44818    0.91723
+                  11    11       0         1          13          1       0.75000    0.44818    0.91723
+                  12    12       0         1          15          1       0.75000    0.44818    0.91723
+                  13    13       1         0          23          1       0.36842    0.18677    0.59704
+                  14    14       1         0          25          1       0.36842    0.18677    0.59704
+                  15    15       1         0          13          1       0.36842    0.18677    0.59704
+                  16    16       1         0          12          1       0.36842    0.18677    0.59704
+                  17    17       0         0          23          1       0.36842    0.18677    0.59704
+                  18    18       0         0          25          1       0.36842    0.18677    0.59704
+                  19    19       0         0          22          1       0.36842    0.18677    0.59704
+                  20    20       0         0          11          1       0.36842    0.18677    0.59704
+                  21    21       0         0          10          1       0.36842    0.18677    0.59704
+                  22    22       0         0           9          1       0.36842    0.18677    0.59704
+                  23    23       0         0           8          1       0.36842    0.18677    0.59704
+                  24    24       0         0           5          1       0.36842    0.18677    0.59704
+                  25    25       0         0           7          1       0.36842    0.18677    0.59704
+                  26    26       0         0          11          1       0.36842    0.18677    0.59704
+                  27    27       0         0          12          1       0.36842    0.18677    0.59704
+                  28    28       1         0          11          1       0.36842    0.18677    0.59704
+                  29    29       1         0          11          1       0.36842    0.18677    0.59704
+                  30    30       1         0           2          1       0.36842    0.18677    0.59704
+                  31    31       0         0          11          1       0.36842    0.18677    0.59704
+                  32    32       .         0          45          1       0.36842    0.18677    0.59704
+                  33    33       .         1           2          1       0.75000    0.44818    0.91723
+
+                                REGRESIÓN LOGISTICA:  ANALISIS DE LA CALIDAD DEL MODELO                                5
+                                                                                   09:19 Sunday, December 13, 2026
+
+PROC GPLOT Output
+Data: WORK.ROC1
+
+Variables: _PROB_, _POS_, _NEG_, _FALPOS_, _FALNEG_, _SENSIT_, _1MSPEC_
+
+    _PROB_       _POS_       _NEG_    _FALPOS_    _FALNEG_    _SENSIT_    _1MSPEC_
+----------  ----------  ----------  ----------  ----------  ----------  ----------
+0.7499997675           9          12           3           7      0.5625         0.2
+0.3684210526          16           0          15           0           1           1
+
+_PROB_: N=2, Min=0.3684210526425512, Max=0.7499997674532238, Mean=0.5592, Sum=1.118420820095775
+_POS_: N=2, Min=9, Max=16, Mean=12.5000, Sum=25
+_NEG_: N=2, Min=0, Max=12, Mean=6.0000, Sum=12
+_FALPOS_: N=2, Min=3, Max=15, Mean=9.0000, Sum=18
+_FALNEG_: N=2, Min=0, Max=7, Mean=3.5000, Sum=7
+_SENSIT_: N=2, Min=0.5625, Max=1, Mean=0.7812, Sum=1.5625
+_1MSPEC_: N=2, Min=0.2, Max=1, Mean=0.6000, Sum=1.2
+                                             Número de hectáreas cultivadas        09:19 Sunday, December 13, 2026     6
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.ADOPCION   
+                                      Response Variable          Adopta          
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        33
+                                         Number of Observations Used        31
+
+                                                    Response Profile            
+                                           Probability modeled is Adopta='1'    
+
+                                        Ordered Value  Adopta    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      16
+                                                    2  0                      15
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                44.943                    38.572
+                                  SC                 46.377                    41.440
+                                  -2 Log L           42.943                    34.572
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      8.3704         1      0.0038
+                                   Score                 7.0769         1      0.0078
+                                   Wald                  5.4989         1      0.0190
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -2.1317          0.9717           4.8123      0.0283     0.119
+                  hectarea          1    0.1289          0.0550           5.4989      0.0190     1.138
+
+                                                  Odds Ratio Estimates                
+
+                                                            95% Wald Confidence Limits
+                                  Effect    Point Estimate                            
+                                  --------  --------------  ------------  ------------
+                                  hectarea           1.138         1.021         1.267
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      74.6  Somers' D     0.558
+                             Percent Discordant      18.8  Gamma         0.598
+                             Percent Tied             6.7  Tau-a         0.288
+                             Pairs                    240  c             0.779
+
+                                  Odds Ratio Estimates and Wald Confidence Intervals 
+
+                                                                95% Confidence Limits
+                                  Effect        Unit  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  hectarea    1.0000     1.138       1.021      1.267
+
+                                       Partition for the Hosmer and Lemeshow Test        
+
+                                                       Adopta = 1          Adopta = 0
+                                  Group     Total  Observed  Expected  Observed  Expected
+                               --------  --------  --------  --------  --------  --------
+                                      1         3         1      0.54         2      2.46
+                                      2         3         0      0.83         3      2.17
+                                      3         6         2      1.97         4      4.03
+                                      4         4         2      1.49         2      2.51
+                                      5         4         2      2.43         2      1.57
+                                      6         5         4      3.48         1      1.52
+                                      7         4         3      3.31         1      0.69
+                                      8         2         2      1.95         0      0.05
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            2.5453         6      0.8634
+
+                                             Número de hectáreas cultivadas        09:19 Sunday, December 13, 2026     7
+                               probabilidades predichas e intervalos de confianza al 95%
+
+                 Obs    id    Adopta    Credito    hectarea    _LEVEL_      phat       lcl        ucl
+
+                   1     1       1         1          45          1       0.97513    0.60874    0.99899
+                   2     2       1         1          44          1       0.97180    0.60284    0.99872
+                   3     3       1         1          23          1       0.69698    0.43231    0.87417
+                   4     4       1         1          22          1       0.66909    0.41803    0.85056
+                   5     5       1         1          21          1       0.63996    0.40223    0.82441
+                   6     6       1         1          23          1       0.69698    0.43231    0.87417
+                   7     7       1         1          34          1       0.90472    0.53750    0.98728
+                   8     8       1         1          23          1       0.69698    0.43231    0.87417
+                   9     9       1         1          34          1       0.90472    0.53750    0.98728
+                  10    10       0         1          11          1       0.32876    0.15632    0.56420
+                  11    11       0         1          13          1       0.38793    0.20963    0.60232
+                  12    12       0         1          15          1       0.45061    0.26617    0.64970
+                  13    13       1         0          23          1       0.69698    0.43231    0.87417
+                  14    14       1         0          25          1       0.74853    0.45726    0.91317
+                  15    15       1         0          13          1       0.38793    0.20963    0.60232
+                  16    16       1         0          12          1       0.35780    0.18219    0.58218
+                  17    17       0         0          23          1       0.69698    0.43231    0.87417
+                  18    18       0         0          25          1       0.74853    0.45726    0.91317
+                  19    19       0         0          22          1       0.66909    0.41803    0.85056
+                  20    20       0         0          11          1       0.32876    0.15632    0.56420
+                  21    21       0         0          10          1       0.30097    0.13257    0.54809
+                  22    22       0         0           9          1       0.27456    0.11127    0.53360
+                  23    23       0         0           8          1       0.24965    0.09256    0.52044
+                  24    24       0         0           5          1       0.18434    0.05106    0.48701
+                  25    25       0         0           7          1       0.22629    0.07639    0.50841
+                  26    26       0         0          11          1       0.32876    0.15632    0.56420
+                  27    27       0         0          12          1       0.35780    0.18219    0.58218
+                  28    28       1         0          11          1       0.32876    0.15632    0.56420
+                  29    29       1         0          11          1       0.32876    0.15632    0.56420
+                  30    30       1         0           2          1       0.13309    0.02697    0.45960
+                  31    31       0         0          11          1       0.32876    0.15632    0.56420
+                  32    32       .         0          45          1       0.97513    0.60874    0.99899
+                  33    33       .         1           2          1       0.13309    0.02697    0.45960
+
+                                REGRESIÓN LOGISTICA:  ANALISIS DE LA CALIDAD DEL MODELO                                8
+                                                                                   09:19 Sunday, December 13, 2026
+
+PROC GPLOT Output
+Data: WORK.ROC2
+
+Variables: _PROB_, _POS_, _NEG_, _FALPOS_, _FALNEG_, _SENSIT_, _1MSPEC_
+
+    _PROB_       _POS_       _NEG_    _FALPOS_    _FALNEG_    _SENSIT_    _1MSPEC_
+----------  ----------  ----------  ----------  ----------  ----------  ----------
+0.9751256896           1          15           0          15      0.0625           0
+0.9718001255           2          15           0          14       0.125           0
+0.9047238908           4          15           0          12        0.25           0
+0.748526125           5          14           1          11      0.3125  0.0666666667
+0.6969826846           9          13           2           7      0.5625  0.1333333333
+0.6690900623          10          12           3           6       0.625         0.2
+0.6399562438          11          12           3           5      0.6875         0.2
+0.4506078816          11          11           4           5      0.6875  0.2666666667
+0.3879324822          12          10           5           4        0.75  0.3333333333
+0.3578037063          13           9           6           3      0.8125         0.4
+0.3287580305          15           5          10           1      0.9375  0.6666666667
+0.3009652043          15           4          11           1      0.9375  0.7333333333
+0.2745608959          15           3          12           1      0.9375         0.8
+0.2496458009          15           2          13           1      0.9375  0.8666666667
+0.2262863809          15           1          14           1      0.9375  0.9333333333
+0.1843428428          15           0          15           1      0.9375           1
+0.1330920982          16           0          15           0           1           1
+
+_PROB_: N=17, Min=0.1330920982279457, Max=0.9751256895662617, Mean=0.5000, Sum=8.50020014505128
+_POS_: N=17, Min=1, Max=16, Mean=10.8235, Sum=184
+_NEG_: N=17, Min=0, Max=15, Mean=8.2941, Sum=141
+_FALPOS_: N=17, Min=0, Max=15, Mean=6.7059, Sum=114
+_FALNEG_: N=17, Min=0, Max=15, Mean=5.1765, Sum=88
+_SENSIT_: N=17, Min=0.0625, Max=1, Mean=0.6765, Sum=11.5
+_1MSPEC_: N=17, Min=0, Max=1, Mean=0.4471, Sum=7.6
+                                REGRESIÓN LOGISTICA:  ANALISIS DE LA CALIDAD DEL MODELO                                9
+                                                                                   09:19 Sunday, December 13, 2026
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.ADOPCION   
+                                      Response Variable          Adopta          
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        33
+                                         Number of Observations Used        31
+
+                                                    Response Profile            
+                                           Probability modeled is Adopta='1'    
+
+                                        Ordered Value  Adopta    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      16
+                                                    2  0                      15
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                44.943                    40.145
+                                  SC                 46.377                    44.447
+                                  -2 Log L           42.943                    34.145
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      8.7979         2      0.0123
+                                   Score                 7.4981         2      0.0235
+                                   Wald                  5.7769         2      0.0557
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -2.0769          0.9821           4.4719      0.0345     0.125
+                  hectarea          1    0.1122          0.0601           3.4912      0.0617     1.119
+                  Credito           1    0.6296          0.9625           0.4280      0.5130     1.877
+
+                                                  Odds Ratio Estimates                
+
+                                                            95% Wald Confidence Limits
+                                  Effect    Point Estimate                            
+                                  --------  --------------  ------------  ------------
+                                  hectarea           1.119         0.995         1.259
+                                  Credito            1.877         0.285        12.380
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      78.8  Somers' D     0.613
+                             Percent Discordant      17.5  Gamma         0.636
+                             Percent Tied             3.8  Tau-a         0.316
+                             Pairs                    240  c             0.806
+
+                                  Odds Ratio Estimates and Wald Confidence Intervals 
+
+                                                                95% Confidence Limits
+                                  Effect        Unit  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  hectarea    1.0000     1.119       0.995      1.259
+                                  Credito     1.0000     1.877       0.285     12.380
+
+                                       Partition for the Hosmer and Lemeshow Test        
+
+                                                       Adopta = 1          Adopta = 0
+                                  Group     Total  Observed  Expected  Observed  Expected
+                               --------  --------  --------  --------  --------  --------
+                                      1         3         1      0.53         2      2.47
+                                      2         3         0      0.77         3      2.23
+                                      3         5         2      1.51         3      3.49
+                                      4         3         2      1.00         1      2.00
+                                      5         3         0      1.51         3      1.49
+                                      6         3         1      1.84         2      1.16
+                                      7         3         2      2.06         1      0.94
+                                      8         4         4      3.01         0      0.99
+                                      9         4         4      3.77         0      0.23
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            8.8758         7      0.2617
+
+                                REGRESIÓN LOGISTICA:  ANALISIS DE LA CALIDAD DEL MODELO                               10
+                                                                                   09:19 Sunday, December 13, 2026
+
+                 Obs    id    Adopta    Credito    hectarea    _LEVEL_      phat       lcl        ucl
+
+                   1     1       1         1          45          1       0.97350    0.59082    0.99893
+                   2     2       1         1          44          1       0.97044    0.58916    0.99867
+                   3     3       1         1          23          1       0.75664    0.42058    0.93016
+                   4     4       1         1          22          1       0.73539    0.39855    0.92098
+                   5     5       1         1          21          1       0.71298    0.37471    0.91148
+                   6     6       1         1          23          1       0.75664    0.42058    0.93016
+                   7     7       1         1          34          1       0.91444    0.55481    0.98921
+                   8     8       1         1          23          1       0.75664    0.42058    0.93016
+                   9     9       1         1          34          1       0.91444    0.55481    0.98921
+                  10    10       0         1          11          1       0.44706    0.11866    0.82922
+                  11    11       0         1          13          1       0.50299    0.16146    0.84175
+                  12    12       0         1          15          1       0.55883    0.21180    0.85656
+                  13    13       1         0          23          1       0.62357    0.27882    0.87651
+                  14    14       1         0          25          1       0.67463    0.28793    0.91403
+                  15    15       1         0          13          1       0.35030    0.16514    0.59509
+                  16    16       1         0          12          1       0.32521    0.14766    0.57278
+                  17    17       0         0          23          1       0.62357    0.27882    0.87651
+                  18    18       0         0          25          1       0.67463    0.28793    0.91403
+                  19    19       0         0          22          1       0.59688    0.27307    0.85372
+                  20    20       0         0          11          1       0.30107    0.13027    0.55334
+                  21    21       0         0          10          1       0.27799    0.11348    0.53663
+                  22    22       0         0           9          1       0.25604    0.09770    0.52240
+                  23    23       0         0           8          1       0.23525    0.08323    0.51037
+                  24    24       0         0           5          1       0.18010    0.04884    0.48444
+                  25    25       0         0           7          1       0.21566    0.07023    0.50021
+                  26    26       0         0          11          1       0.30107    0.13027    0.55334
+                  27    27       0         0          12          1       0.32521    0.14766    0.57278
+                  28    28       1         0          11          1       0.30107    0.13027    0.55334
+                  29    29       1         0          11          1       0.30107    0.13027    0.55334
+                  30    30       1         0           2          1       0.13559    0.02712    0.46887
+                  31    31       0         0          11          1       0.30107    0.13027    0.55334
+                  32    32       .         0          45          1       0.95139    0.30781    0.99884
+                  33    33       .         1           2          1       0.22746    0.02182    0.79532
+
+                                REGRESIÓN LOGISTICA:  ANALISIS DE LA CALIDAD DEL MODELO                               11
+                                                                                   09:19 Sunday, December 13, 2026
+
+PROC GPLOT Output
+Data: WORK.ROC3
+
+Variables: _PROB_, _POS_, _NEG_, _FALPOS_, _FALNEG_, _SENSIT_, _1MSPEC_
+
+    _PROB_       _POS_       _NEG_    _FALPOS_    _FALNEG_    _SENSIT_    _1MSPEC_
+----------  ----------  ----------  ----------  ----------  ----------  ----------
+0.973499096           1          15           0          15      0.0625           0
+0.9704442335           2          15           0          14       0.125           0
+0.9144361918           4          15           0          12        0.25           0
+0.7566449346           7          15           0           9      0.4375           0
+0.7353872066           8          15           0           8         0.5           0
+0.7129769559           9          15           0           7      0.5625           0
+0.6746323498          10          14           1           6       0.625  0.0666666667
+0.6235693487          11          13           2           5      0.6875  0.1333333333
+0.5968803286          11          12           3           5      0.6875         0.2
+0.5588333794          11          11           4           5      0.6875  0.2666666667
+0.5029856586          11          10           5           5      0.6875  0.3333333333
+0.4470633383          11           9           6           5      0.6875         0.4
+0.3503039059          12           9           6           4        0.75         0.4
+0.3252064451          13           8           7           3      0.8125  0.4666666667
+0.3010738336          15           5          10           1      0.9375  0.6666666667
+0.2779942731          15           4          11           1      0.9375  0.7333333333
+0.2560358195          15           3          12           1      0.9375         0.8
+0.2352467064          15           2          13           1      0.9375  0.8666666667
+0.2156562816          15           1          14           1      0.9375  0.9333333333
+0.1801033499          15           0          15           1      0.9375           1
+0.1355941247          16           0          15           0           1           1
+
+_PROB_: N=21, Min=0.13559412465644508, Max=0.9734990959505189, Mean=0.5116, Sum=10.744567761606318
+_POS_: N=21, Min=1, Max=16, Mean=10.8095, Sum=227
+_NEG_: N=21, Min=0, Max=15, Mean=9.0952, Sum=191
+_FALPOS_: N=21, Min=0, Max=15, Mean=5.9048, Sum=124
+_FALNEG_: N=21, Min=0, Max=15, Mean=5.1905, Sum=109
+_SENSIT_: N=21, Min=0.0625, Max=1, Mean=0.6756, Sum=14.1875
+_1MSPEC_: N=21, Min=0, Max=1, Mean=0.3937, Sum=8.266666666666667
+                                      Simple binary logistic regession with plot.                                     12
+                                                                                   09:19 Sunday, December 13, 2026
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.ADOPCION   
+                                      Response Variable          Adopta          
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        33
+                                         Number of Observations Used        31
+
+                                                    Response Profile            
+                                           Probability modeled is Adopta='1'    
+
+                                        Ordered Value  Adopta    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      16
+                                                    2  0                      15
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                44.943                    38.572
+                                  SC                 46.377                    41.440
+                                  -2 Log L           42.943                    34.572
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      8.3704         1      0.0038
+                                   Score                 7.0769         1      0.0078
+                                   Wald                  5.4989         1      0.0190
+
+                                        Analysis of Maximum Likelihood Estimates                 
+
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1   -2.1317          0.9717           4.8123      0.0283
+                       hectarea          1    0.1289          0.0550           5.4989      0.0190
+
+                                                  Odds Ratio Estimates                
+
+                                                            95% Wald Confidence Limits
+                                  Effect    Point Estimate                            
+                                  --------  --------------  ------------  ------------
+                                  hectarea           1.138         1.021         1.267
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      74.6  Somers' D     0.558
+                             Percent Discordant      18.8  Gamma         0.598
+                             Percent Tied             6.7  Tau-a         0.288
+                             Pairs                    240  c             0.779
+
+                                  Odds Ratio Estimates and Wald Confidence Intervals 
+
+                                                                95% Confidence Limits
+                                  Effect        Unit  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  hectarea    1.0000     1.138       1.021      1.267
+
+                                       Partition for the Hosmer and Lemeshow Test        
+
+                                                       Adopta = 1          Adopta = 0
+                                  Group     Total  Observed  Expected  Observed  Expected
+                               --------  --------  --------  --------  --------  --------
+                                      1         3         1      0.54         2      2.46
+                                      2         3         0      0.83         3      2.17
+                                      3         6         2      1.97         4      4.03
+                                      4         4         2      1.49         2      2.51
+                                      5         4         2      2.43         2      1.57
+                                      6         5         4      3.48         1      1.52
+                                      7         4         3      3.31         1      0.69
+                                      8         2         2      1.95         0      0.05
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            2.5453         6      0.8634
+
+                                                     LOGISTIC PLOT                 09:19 Sunday, December 13, 2026    13
+
+PROC GPLOT Output
+Data: WORK.LOGOUT
+
+Variables: id, Adopta, Credito, hectarea, _LEVEL_, PROB
+
+        id      Adopta     Credito    hectarea     _LEVEL_        PROB
+----------  ----------  ----------  ----------  ----------  ----------
+        30           1           0           2           1  0.1330920982
+        33           .           1           2           1  0.1330920982
+        24           0           0           5           1  0.1843428428
+        25           0           0           7           1  0.2262863809
+        23           0           0           8           1  0.2496458009
+        22           0           0           9           1  0.2745608959
+        21           0           0          10           1  0.3009652043
+        10           0           1          11           1  0.3287580305
+        20           0           0          11           1  0.3287580305
+        26           0           0          11           1  0.3287580305
+        28           1           0          11           1  0.3287580305
+        29           1           0          11           1  0.3287580305
+        31           0           0          11           1  0.3287580305
+        16           1           0          12           1  0.3578037063
+        27           0           0          12           1  0.3578037063
+        11           0           1          13           1  0.3879324822
+        15           1           0          13           1  0.3879324822
+        12           0           1          15           1  0.4506078816
+         5           1           1          21           1  0.6399562438
+         4           1           1          22           1  0.6690900623
+        19           0           0          22           1  0.6690900623
+         3           1           1          23           1  0.6969826846
+         6           1           1          23           1  0.6969826846
+         8           1           1          23           1  0.6969826846
+        13           1           0          23           1  0.6969826846
+        17           0           0          23           1  0.6969826846
+        14           1           0          25           1  0.748526125
+        18           0           0          25           1  0.748526125
+         7           1           1          34           1  0.9047238908
+         9           1           1          34           1  0.9047238908
+         2           1           1          44           1  0.9718001255
+         1           1           1          45           1  0.9751256896
+        32           .           0          45           1  0.9751256896
+
+id: N=33, Min=1, Max=33, Mean=17.0000, Sum=561
+Adopta: N=31, Min=0, Max=1, Mean=0.5161, Sum=16
+Credito: N=33, Min=0, Max=1, Mean=0.3939, Sum=13
+hectarea: N=33, Min=2, Max=45, Mean=18.3636, Sum=606
+_LEVEL_: N=33, Min=1, Max=1, Mean=1.0000, Sum=33
+PROB: N=33, Min=0.1330920982279457, Max=0.9751256895662617, Mean=0.5184, Sum=17.1082150903037
+                                                 MODELO PROBIT ADOPCIÓN            09:19 Sunday, December 13, 2026    14
+
+
+                                                  The PROBIT Procedure
+
+  Data Set: WORK.ADOPCION
+  Dependent Variable: ADOPTA
+  Distribution: Normal
+  Predictors: HECTAREA CREDITO
+  Number of Observations: 31
+  Probability Modeled: Adopta='1'
+  Log Likelihood: -17.04542009
+  Algorithm converged.
+
+  Class Level Information
+  Name                  Levels    Values
+  Adopta                     2    1 0
+
+  Type III Analysis of Effects
+  Effect                 DF    Wald Chi-Square    Pr > ChiSq
+  hectarea                1             3.7345        0.0533
+  Credito                 1             0.4941        0.4821
+
+  Parameter Information
+  Parameter            Effect              
+  Intercept            Intercept           
+  hectarea             hectarea            
+  Credito              Credito             
+
+  Analysis of Maximum Likelihood Parameter Estimates
+  Parameter             DF      Estimate    Standard Error    95% Confidence Limits    Chi-Square    Pr > ChiSq
+  Intercept              1       -1.2260            0.5522       -2.3082    -0.1437          4.93        0.0264
+  hectarea               1        0.0663            0.0343       -0.0009     0.1336          3.73        0.0533
+  Credito                1        0.4166            0.5927       -0.7451     1.5783          0.49        0.4821
+

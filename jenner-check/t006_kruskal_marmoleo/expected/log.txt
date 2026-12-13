@@ -1,0 +1,41 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Probando 3 beta agonistas y su efecto en el marmoleo de la carne
+5
+6          control, tratamiento a, tretamiento b, tratamiento c
+7          6 muy abundante   1 practicamente nada de marmoleo
+8          información:
+9          fuente: libro colegio pag 52
+10         prueba:
+11         procedimiento:
+12         Resultado:
+13         ho-ha
+14         significancia
+15
+16         cambiar
+17
+18         */
+19
+20          data marmoleo;
+21          input tratamiento$ marmoleo @@;
+22          datalines;
+33         ;
+
+NOTE: The data set WORK.MARMOLEO has 40 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34         proc npar1way wilcoxon data=marmoleo;
+35         class tratamiento; var marmoleo;
+36         run;
+NOTE: PROCEDURE NPAR1WAY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         /*al menos 1 es diferente*/

@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_probit_logit_adopcion",
+  "source_file": "tadeo/probit logit.sas",
+  "source_blob_sha": "ba8cdfd5c9381198878ef1ccffd2f40429e5adc1",
+  "source_commit": "ba904c97d3c1bc644d282e518bcc5adc39a43739",
+  "notes": "Linear probability, logistic (lackfit, outroc) and probit models of innovation adoption; data inline, script unmodified."
+}

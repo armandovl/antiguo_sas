@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_kruskal_marmoleo",
+  "source_file": "Misejemplos/kruskall_wallis_1.sas",
+  "source_blob_sha": "2db826e269024d2c89a37918e95e027414564c92",
+  "source_commit": "ba904c97d3c1bc644d282e518bcc5adc39a43739",
+  "notes": "Wilcoxon/Kruskal-Wallis test of marbling by treatment via PROC NPAR1WAY; data inline, script unmodified."
+}

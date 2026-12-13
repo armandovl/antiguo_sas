@@ -1,0 +1,113 @@
+                                                Modelo Regresi�n lineal            09:19 Sunday, December 13, 2026     1
+
+                                                   The CORR Procedure
+
+                                         3  Variables:  Cap      Sup      Trab
+
+
+                                                   Simple Statistics
+
+                   Variable         N         Mean     Std Dev         Sum      Minimum      Maximum
+
+                   Cap             15      1.22630     0.28639    18.39450      0.85460      1.70920
+                   Sup             15  16039.80000  1108.47651      240597  14829.00000  18576.00000
+                   Trab            15   7284.53333   933.52579      109268   5436.00000   8300.00000
+
+
+                                        Pearson Correlation Coefficients, N = 15
+                                              Prob > |r| under H0: Rho=0
+
+                                                    Cap           Sup          Trab
+
+                                     Cap        1.00000       0.69962       0.87745
+                                                               0.0037        <.0001
+
+                                     Sup        0.69962       1.00000       0.64481
+                                                 0.0037                      0.0095
+
+                                     Trab       0.87745       0.64481       1.00000
+                                                 <.0001        0.0095
+                                      Modelo Regresi�n lineal                                      2
+                                                               09:19 Sunday, December 13, 2026
+
+                                         The GLM Procedure
+
+                               Number of Observations Read        15
+                               Number of Observations Used        15
+
+                                         The GLM Procedure
+                                     Dependent Variable: Prod                        
+
+                                              Sum of                                 
+              Source                 DF      Squares  Mean Square   F Value    Pr > F
+              ---------------  --------  -----------  -----------  --------  --------
+              Model                   3  458567080.3  152855693.4     82.39    <.0001
+              Error                  11   20409027.3    1855366.1                    
+              Corrected Total        14  478976107.6                                 
+
+                              R-Square  Coeff Var  Root MSE  Prod Mean
+                              --------  ---------  --------  ---------
+                              0.957390   3.441639  1362.118   39577.60
+
+                  Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                  --------  --------  -----------  -----------  --------  --------
+                  Cap              1  431304726.4  431304726.4    232.46    <.0001
+                  Sup              1   16554330.0   16554330.0      8.92    0.0124
+                  Trab             1   10708024.0   10708024.0      5.77    0.0351
+
+                  Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                  --------  --------  -----------  -----------  --------  --------
+                  Cap              1  24408750.29  24408750.29     13.16    0.0040
+                  Sup              1  14114243.36  14114243.36      7.61    0.0186
+                  Trab             1  10708023.97  10708023.97      5.77    0.0351
+
+                                                 Standard                    
+                      Parameter     Estimate        Error   t Value  Pr > |t|
+                      ---------  -----------  -----------  --------  --------
+                      Intercept  -7787.06994  6576.668182     -1.18    0.2614
+                      Cap        10324.76668  2846.572730      3.63    0.0040
+                      Sup            1.27293     0.461519      2.76    0.0186
+                      Trab           1.96113     0.816331      2.40    0.0351
+
+             Modelo Douglas (transformaci�n de variables Transformaci�n de logaritmos)             3
+                                                               09:19 Sunday, December 13, 2026
+
+                                         The GLM Procedure
+
+                               Number of Observations Read        15
+                               Number of Observations Used        15
+
+                                         The GLM Procedure
+                                     Dependent Variable: LProd                       
+
+                                              Sum of                                 
+               Source                 DF     Squares  Mean Square   F Value    Pr > F
+               ---------------  --------  ----------  -----------  --------  --------
+               Model                   3  0.28675907   0.09558636     77.51    <.0001
+               Error                  11  0.01356619   0.00123329                    
+               Corrected Total        14  0.30032527                                 
+
+                             R-Square  Coeff Var  Root MSE  LProd Mean
+                             --------  ---------  --------  ----------
+                             0.954828   0.332058  0.035118    10.57595
+
+                  Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                  --------  --------  ----------  -----------  --------  --------
+                  LCap             1  0.27397394   0.27397394    222.15    <.0001
+                  LSup             1  0.00885024   0.00885024      7.18    0.0215
+                  LTrab            1  0.00393490   0.00393490      3.19    0.1016
+
+                  Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                  --------  --------  -----------  -----------  --------  --------
+                  LCap             1   0.01451782   0.01451782     11.77    0.0056
+                  LSup             1   0.00877965   0.00877965      7.12    0.0219
+                  LTrab            1   0.00393490   0.00393490      3.19    0.1016
+
+                                                 Standard                    
+                       Parameter     Estimate       Error   t Value  Pr > |t|
+                       ---------  -----------  ----------  --------  --------
+                       Intercept  2.940808553  2.34064868      1.26    0.2350
+                       LCap       0.352844438  0.10284075      3.43    0.0056
+                       LSup       0.518710458  0.19441016      2.67    0.0219
+                       LTrab      0.287035476  0.16069473      1.79    0.1016
+
