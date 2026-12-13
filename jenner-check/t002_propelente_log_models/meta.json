@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_propelente_log_models",
+  "source_file": "econometria/Propelente.sas",
+  "source_blob_sha": "9ec23b0a52461b5576979da08ddc006d914032c3",
+  "source_commit": "ba904c97d3c1bc644d282e518bcc5adc39a43739",
+  "notes": "Four propellant-strength regressions (level-level, log-level, level-log, log-log) with clm/p; data inline, script unmodified."
+}

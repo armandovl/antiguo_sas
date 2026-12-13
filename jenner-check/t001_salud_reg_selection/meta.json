@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_salud_reg_selection",
+  "source_file": "econometria/salud.sas",
+  "source_blob_sha": "ad7ae724b72608a71c3c87a549a1150bd4783f1e",
+  "source_commit": "ba904c97d3c1bc644d282e518bcc5adc39a43739",
+  "notes": "Oxygen-uptake regression with full, backward, forward and stepwise selection; data inline (cards), script unmodified."
+}

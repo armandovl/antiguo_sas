@@ -1,0 +1,260 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /** ESTE PROGRAMA SE USO PARA EJEMPLIFICAR UN MODELO DE REGRESION LOGISTICA                       *
+5          LA VARIABLE DEPENDIENTE ES "ADOPTA UNA INNOVACION 1; NO LA ADPTA =0
+6          las variables independientes son:si recibe crédito (1= con crédito; 0= sin crédito)
+7          y el número de hectáreas cultivadas---*/
+8
+9          Data adopcion;
+10         input id Adopta	Credito	hectarea;
+11         cards;
+45         ;
+46
+
+NOTE: The data set WORK.ADOPCION has 33 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47         Title 'MODELO LINEAL DE PROBABILIDAD';
+48         PROC reg DATA=adopcion;
+49         MODEL Adopta=Credito hectarea;
+50         RUN;
+51         QUIT;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         /** EL PROGRAMA DE ABAJO SE USO PARA  obtener los pronósticos
+54         y poder graficarlos, PARA EL MODELO LINEAL DE PROBABILIDAD---*/
+55         PROC reg DATA=adopcion;
+56         MODEL Adopta=Credito hectarea/p noprint;
+57         OUTPUT OUT=Pronosticos R=Residual P=Pronosticados;
+58         RUN;
+59         QUIT;
+NOTE: The data set WORK.PRONOSTICOS has 33 observations and 6 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60         TITLE1 'MODELO LINEAL: Gráfica de  pronosticados para explorar rango de valores';
+61         PROC PLOT;
+62         PLOT Pronosticados*id='*';
+63         Run;
+64         quit;
+NOTE: PROC PLOT produced 1 plot(s) from 33 observations.
+NOTE: PROCEDURE PLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66
+67
+68         /** Primer modelo LOGIT: Innovación y crédito--*/
+69         /** ----EL PROGRAMA DE ABAJO SE USO PARA  obtener la regresión logística
+70         expb=	 muestra los valores exponenciales estimados
+71         lackfit= Requiere el contraste de bondad de ajuste de Hosmer y Lemeshow
+72         descending=
+73         scale= Especifíca método para corregir la sobredispersión: None o N la más común;
+74         Perason o P: Williams: Deviance o D.--*/
+75         Title 'REGRESIÓN LOGISTICA EN UN PROCESO DE ADOPCIÓN DE INNOVACIÓN: solo con crédito';
+76         Title2 'Crédito';
+77         PROC LOGISTIC DATA=adopcion DESCENDING;
+78         MODEL adopta = Credito/RISKLIMITS lackfit
+79         expb
+80         							scale=none
+81                                     outroc=roc1;
+82
+83         output out=pred p=phat lower=lcl upper=ucl;
+84         proc print data=pred;
+NOTE: The data set WORK.PRED has 33 observations and 8 variables.
+NOTE: The data set WORK.ROC1 has 2 observations and 7 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.17 seconds
+      
+
+85         title2 'probabilidades predichas e intervalos de confianza al 95%';
+86         Title 'REGRESIÓN LOGISTICA:  ANALISIS DE LA CALIDAD DEL MODELO';
+87         RUN;
+
+NOTE: There were 33 observations read from the data set WORK.PRED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         QUIT;
+89         symbol1 i=join v=none c=GREEN;
+90            proc gplot data=roc1;
+91               title 'ROC Curve adopta y crédito';
+92               plot _sensit_*_1mspec_=1 / vaxis=0 to 1 by .1 cframe=ligr;
+93            run;
+94
+95         RUN;
+96         QUIT;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98
+99         /** Segundo modelo: Innovación y hectáreas--*/
+100        Title1 'Número de hectáreas cultivadas';
+101        PROC LOGISTIC DATA=adopcion DESCENDING;
+102        MODEL adopta = hectarea/RISKLIMITS lackfit
+103        expb
+104        							scale=none
+105        							 outroc=roc2;
+106        output out=pred p=phat lower=lcl upper=ucl;
+107        proc print data=pred;
+NOTE: The data set WORK.PRED has 33 observations and 8 variables.
+NOTE: The data set WORK.ROC2 has 17 observations and 7 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+108        title2 'probabilidades predichas e intervalos de confianza al 95%';
+109        RUN;
+
+NOTE: There were 33 observations read from the data set WORK.PRED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110        QUIT;
+111        Title 'REGRESIÓN LOGISTICA:  ANALISIS DE LA CALIDAD DEL MODELO';
+112        RUN;
+113        QUIT;
+114        symbol1 i=join v=none c=RED;
+115           proc gplot data=roc2;
+116              title 'ROC Curve adopta y hectareas';
+117              plot _sensit_*_1mspec_=1 / vaxis=0 to 1 by .1 cframe=ligr;
+118           run;
+119
+120
+121        /** Tercer modelo: Innovación y crédito-hectáreas--*/
+122        Title1 'Crédito y Número de hectáreas cultivadas';
+123        PROC LOGISTIC DATA=adopcion DESCENDING;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124        MODEL adopta = hectarea credito/RISKLIMITS lackfit
+125        expb scale=none
+126        outroc=roc3;;
+127        output out=pred p=phat lower=lcl upper=ucl;
+128        proc print data=pred;
+NOTE: The data set WORK.PRED has 33 observations and 8 variables.
+NOTE: The data set WORK.ROC3 has 21 observations and 7 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.14 seconds
+      
+
+129        title2 'probabilidades predichas e intervalos de confianza al 95%';
+130        Title 'REGRESIÓN LOGISTICA:  ANALISIS DE LA CALIDAD DEL MODELO';
+131        RUN;
+
+NOTE: There were 33 observations read from the data set WORK.PRED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132        QUIT;
+133        symbol1 i=join v=none c=blue;
+134           proc gplot data=roc3;
+135              title 'ROC Curve adopta y hectáreas';
+136              plot _sensit_*_1mspec_=1 / vaxis=0 to 1 by .1 cframe=ligr;
+137           run;
+138
+139        RUN;
+140        QUIT;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+141
+142
+143
+144           /****---EL PROGRAMA DE ABAJO SE USO PARA  desarrollar el gráfico logistico para hectáreas;---***/
+145
+146        PROC LOGISTIC DATA=adopcion descending;
+147           MODEL adopta = hectarea/RISKLIMITS lackfit;
+148           OUTPUT OUT=LOGOUT PREDICTED=PROB;
+149           TITLE "Simple binary logistic regession with plot.";
+150        RUN;
+NOTE: The data set WORK.LOGOUT has 33 observations and 6 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+151        *---------------------------------------LOGISTIC PLOT;
+152        *GOPTIONS RESET=ALL; * May be necessary in some SAS installations;
+153        PROC SORT DATA=LOGOUT;BY hectarea;   RUN;
+NOTE: There were 33 observations read from the data set WORK.LOGOUT.
+NOTE: The data set WORK.LOGOUT has 33 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+154        TITLE 'LOGISTIC PLOT';
+155        PROC GPLOT DATA=LOGOUT;
+156           PLOT PROB*hectarea;
+157        RUN;
+158        QUIT;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+159
+160
+161
+162
+163        /** Modelo Probit--*/
+164        Title1 'Crédito y Número de hectáreas cultivadas';
+165        PROC probit DATA=adopcion order=data;
+166        class adopta;
+167        MODEL adopta = hectarea credito;
+168        title1 'MODELO PROBIT ADOPCIÓN';
+169        RUN;
+NOTE: PROCEDURE PROBIT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+170        QUIT;
+171
+172        /*
+173
+174        también se puede hacer predicciones
+175
+176        probit variables continuas
+177        logic variables dicotomicas
+178
+179        */
+180
+181
+182
+183
+184
+185
+186
+187
+188

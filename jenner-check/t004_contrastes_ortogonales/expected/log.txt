@@ -1,0 +1,34 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*
+5          .......Contrastes Ortogonales con Contrastes.......
+6          */
+7          Data contrastes;
+8          input tratamiento$ bloque respuesta @@;
+9          cards;
+18         ;
+
+NOTE: The data set WORK.CONTRASTES has 48 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19         *proc print;
+20         proc glm;
+21         class tratamiento bloque;
+22         model respuesta= tratamiento bloque;
+23         /*-------------------A---B--C--D--E--F--G--H---*/
+24         contrast'pregunta1' tratamiento +7 -1 -1 -1 -1 -1 -1 -1;
+25         contrast'pregunta2' tratamiento 0 +5 +5 -2 -2 -2 -2 -2;
+26         contrast'pregunta3' tratamiento 0 +1 -1 0 0 0 0 0;
+27         contrast'pregunta4' tratamiento 0 0 0 +3 -2 -2 -2 +3;
+28         contrast'pregunta5' tratamiento 0 0 0 +1 0 0 0 -1;
+29         contrast'pregunta6' tratamiento 0 0 0 0 +2 -1 -1 0;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-13T09:19:39.123303Z",
+  "_captured_run_id": "r_cfe6cf9fcf4341929b70bd7ea1bfa353",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.PROPELENTE has 20 observations and 4 variables.",
+    "NOTE: PROCEDURE REG used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

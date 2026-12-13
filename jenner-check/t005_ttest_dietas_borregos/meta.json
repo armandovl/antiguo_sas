@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_ttest_dietas_borregos",
+  "source_file": "Misejemplos/t_student_1.sas",
+  "source_blob_sha": "12738a00826449d89a215631efe771162bbb97cf",
+  "source_commit": "ba904c97d3c1bc644d282e518bcc5adc39a43739",
+  "notes": "Two-diet PROC TTEST on sheep weight gain; data inline, script unmodified."
+}

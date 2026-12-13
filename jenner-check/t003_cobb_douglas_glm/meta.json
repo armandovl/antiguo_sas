@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_cobb_douglas_glm",
+  "source_file": "tadeo/MOLINDOUG.sas",
+  "source_blob_sha": "8a983f460cb7a4d5e1358550fee05c6389b69d2c",
+  "source_commit": "ba904c97d3c1bc644d282e518bcc5adc39a43739",
+  "notes": "Linear and log-log (Cobb-Douglas) GLM production models with PROC CORR; data inline, script unmodified."
+}

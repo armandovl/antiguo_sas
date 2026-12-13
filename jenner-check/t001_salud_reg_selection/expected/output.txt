@@ -1,0 +1,437 @@
+                                                     modelo normal                 09:19 Sunday, December 13, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: oxigen                                               
+
+                                         Number of Observations Read        31
+                                         Number of Observations Used        31
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   6  722.51357  120.41893     22.43    <.0001
+                          Error                  24  128.86798    5.36950                    
+                          Corrected Total        30  851.38154                               
+
+                               Root MSE             2.31722    R-Square            0.8486
+                               Dependent Mean      47.37581    Adj R-Sq            0.8108
+                               Coeff Var            4.89114
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1  102.88390  12.38738      8.31    <.0001
+                              edad              1   -0.22668   0.09978     -2.27    0.0323
+                              peso              1   -0.07450   0.05474     -1.36    0.1861
+                              tiempo            1   -2.62989   0.38487     -6.83    <.0001
+                              pd                1   -0.02084   0.06570     -0.32    0.7538
+                              pe                1   -0.37017   0.11974     -3.09    0.0050
+                              pm                1    0.30396   0.13645      2.23    0.0355
+
+                                                    modelo backward                09:19 Sunday, December 13, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: oxigen                                               
+
+                                         Number of Observations Read        31
+                                         Number of Observations Used        31
+
+                                              Backward Elimination: Step 0
+                               All Variables Entered: R-Square = 0.8486 and C(p) = 7.0000
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   6  722.51357  120.41893     22.43    <.0001
+                          Error                  24  128.86798    5.36950                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept           102.88390        12.38738   370.39902     68.98    <.0001
+                     edad                 -0.22668         0.09978    27.71229      5.16    0.0323
+                     peso                 -0.07450         0.05474     9.94709      1.85    0.1861
+                     tiempo               -2.62989         0.38487   250.71010     46.69    <.0001
+                     pd                   -0.02084         0.06570     0.54047      0.10    0.7538
+                     pe                   -0.37017         0.11974    51.31822      9.56    0.0050
+                     pm                    0.30396         0.13645    26.64697      4.96    0.0355
+
+                                       Bounds on condition number: 8.7354, 137.04
+
+
+                                              Backward Elimination: Step 1
+                                Variable pd Removed: R-Square = 0.8480 and C(p) = 5.1007
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   5  721.97309  144.39462     27.90    <.0001
+                          Error                  25  129.40845    5.17634                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept           102.20428        11.97929   376.78935     72.79    <.0001
+                     edad                 -0.21962         0.09550    27.37429      5.29    0.0301
+                     peso                 -0.07230         0.05331     9.52157      1.84    0.1871
+                     tiempo               -2.68252         0.34099   320.35968     61.89    <.0001
+                     pe                   -0.37340         0.11714    52.59624     10.16    0.0038
+                     pm                    0.30491         0.13394    26.82640      5.18    0.0316
+
+                                       Bounds on condition number: 8.7312, 104.83
+
+
+                                              Backward Elimination: Step 2
+                               Variable peso Removed: R-Square = 0.8368 and C(p) = 4.8739
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   4  712.45153  178.11288     33.33    <.0001
+                          Error                  26  138.93002    5.34346                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept            98.14789        11.78569   370.57373     69.35    <.0001
+                     edad                 -0.19773         0.09564    22.84231      4.27    0.0488
+                     tiempo               -2.76758         0.34054   352.93570     66.05    <.0001
+                     pe                   -0.34811         0.11750    46.90089      8.78    0.0064
+                     pm                    0.27051         0.13362    21.90067      4.10    0.0533
+
+                                       Bounds on condition number: 8.4182, 76.851
+
+
+                          All variables left in the model are significant at the 0.1000 level.
+
+
+                                            Summary of Backward Elimination                                      
+
+           Step  Variable Removed  Number Vars In  Partial R-Square  Model R-Square      C(p)   F Value    Pr > F
+       --------  ----------------  --------------  ----------------  --------------  --------  --------  --------
+              1  pd                             5            0.0006          0.8480    5.1007      0.10    0.7538
+              2  peso                           4            0.0112          0.8368    4.8739      1.84    0.1871
+
+                                                     modelo forward                09:19 Sunday, December 13, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: oxigen                                               
+
+                                         Number of Observations Read        31
+                                         Number of Observations Used        31
+
+                                               Forward Selection: Step 1
+                             Variable tiempo Entered: R-Square = 0.7434 and C(p) = 13.6894
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   1  632.90010  632.90010     84.01    <.0001
+                          Error                  29  218.48144    7.53384                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept            82.42177         3.85530  3443.36654    457.05    <.0001
+                     tiempo               -3.31056         0.36119   632.90010     84.01    <.0001
+
+                                            Bounds on condition number: 1, 1
+
+
+                                               Forward Selection: Step 2
+                              Variable edad Entered: R-Square = 0.7642 and C(p) = 12.3807
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   2  650.66573  325.33287     45.38    <.0001
+                          Error                  28  200.71581    7.16842                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept            88.46229         5.37264  1943.41071    271.11    <.0001
+                     edad                 -0.15037         0.09551    17.76563      2.48    0.1267
+                     tiempo               -3.20395         0.35877   571.67751     79.75    <.0001
+
+                                       Bounds on condition number: 1.0369, 4.1478
+
+
+                                               Forward Selection: Step 3
+                                Variable pe Entered: R-Square = 0.8111 and C(p) = 6.9526
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   3  690.55086  230.18362     38.64    <.0001
+                          Error                  27  160.83069    5.95669                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept           111.71806        10.23509   709.69014    119.14    <.0001
+                     edad                 -0.25640         0.09623    42.28867      7.10    0.0129
+                     tiempo               -2.82538         0.35828   370.43529     62.19    <.0001
+                     pe                   -0.13091         0.05059    39.88512      6.70    0.0154
+
+                                       Bounds on condition number: 1.3548, 11.597
+
+
+                                               Forward Selection: Step 4
+                                Variable pm Entered: R-Square = 0.8368 and C(p) = 4.8739
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   4  712.45153  178.11288     33.33    <.0001
+                          Error                  26  138.93002    5.34346                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept            98.14789        11.78569   370.57373     69.35    <.0001
+                     edad                 -0.19773         0.09564    22.84231      4.27    0.0488
+                     tiempo               -2.76758         0.34054   352.93570     66.05    <.0001
+                     pe                   -0.34811         0.11750    46.90089      8.78    0.0064
+                     pm                    0.27051         0.13362    21.90067      4.10    0.0533
+
+                                       Bounds on condition number: 8.4182, 76.851
+
+
+                                               Forward Selection: Step 5
+                               Variable peso Entered: R-Square = 0.8480 and C(p) = 5.1007
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   5  721.97309  144.39462     27.90    <.0001
+                          Error                  25  129.40845    5.17634                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept           102.20428        11.97929   376.78935     72.79    <.0001
+                     edad                 -0.21962         0.09550    27.37429      5.29    0.0301
+                     peso                 -0.07230         0.05331     9.52157      1.84    0.1871
+                     tiempo               -2.68252         0.34099   320.35968     61.89    <.0001
+                     pe                   -0.37340         0.11714    52.59624     10.16    0.0038
+                     pm                    0.30491         0.13394    26.82640      5.18    0.0316
+
+                                       Bounds on condition number: 8.7312, 104.83
+
+
+                     No other variable met the 0.5000 significance level for entry into the model.
+
+
+                                              Summary of Forward Selection                                       
+
+           Step  Variable Entered  Number Vars In  Partial R-Square  Model R-Square      C(p)   F Value    Pr > F
+       --------  ----------------  --------------  ----------------  --------------  --------  --------  --------
+              1  tiempo                         1            0.7434          0.7434   13.6894     84.01    <.0001
+              2  edad                           2            0.0209          0.7642   12.3807      2.48    0.1267
+              3  pe                             3            0.0468          0.8111    6.9526      6.70    0.0154
+              4  pm                             4            0.0257          0.8368    4.8739      4.10    0.0533
+              5  peso                           5            0.0112          0.8480    5.1007      1.84    0.1871
+
+                                                    modelo stepwise                09:19 Sunday, December 13, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: oxigen                                               
+
+                                         Number of Observations Read        31
+                                         Number of Observations Used        31
+
+                                               Stepwise Selection: Step 1
+                             Variable tiempo Entered: R-Square = 0.7434 and C(p) = 13.6894
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   1  632.90010  632.90010     84.01    <.0001
+                          Error                  29  218.48144    7.53384                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept            82.42177         3.85530  3443.36654    457.05    <.0001
+                     tiempo               -3.31056         0.36119   632.90010     84.01    <.0001
+
+                                            Bounds on condition number: 1, 1
+
+
+                                               Stepwise Selection: Step 2
+                              Variable edad Entered: R-Square = 0.7642 and C(p) = 12.3807
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   2  650.66573  325.33287     45.38    <.0001
+                          Error                  28  200.71581    7.16842                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept            88.46229         5.37264  1943.41071    271.11    <.0001
+                     edad                 -0.15037         0.09551    17.76563      2.48    0.1267
+                     tiempo               -3.20395         0.35877   571.67751     79.75    <.0001
+
+                                       Bounds on condition number: 1.0369, 4.1478
+
+
+                                               Stepwise Selection: Step 3
+                                Variable pe Entered: R-Square = 0.8111 and C(p) = 6.9526
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   3  690.55086  230.18362     38.64    <.0001
+                          Error                  27  160.83069    5.95669                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept           111.71806        10.23509   709.69014    119.14    <.0001
+                     edad                 -0.25640         0.09623    42.28867      7.10    0.0129
+                     tiempo               -2.82538         0.35828   370.43529     62.19    <.0001
+                     pe                   -0.13091         0.05059    39.88512      6.70    0.0154
+
+                                       Bounds on condition number: 1.3548, 11.597
+
+
+                                               Stepwise Selection: Step 4
+                                Variable pm Entered: R-Square = 0.8368 and C(p) = 4.8739
+
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   4  712.45153  178.11288     33.33    <.0001
+                          Error                  26  138.93002    5.34346                    
+                          Corrected Total        30  851.38154                               
+
+                     Variable   Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F
+                     ---------  ------------------  --------------  ----------  --------  --------
+                     Intercept            98.14789        11.78569   370.57373     69.35    <.0001
+                     edad                 -0.19773         0.09564    22.84231      4.27    0.0488
+                     tiempo               -2.76758         0.34054   352.93570     66.05    <.0001
+                     pe                   -0.34811         0.11750    46.90089      8.78    0.0064
+                     pm                    0.27051         0.13362    21.90067      4.10    0.0533
+
+                                       Bounds on condition number: 8.4182, 76.851
+
+
+                          All variables left in the model are significant at the 0.1500 level.
+
+
+                     No other variable met the 0.1500 significance level for entry into the model.
+
+
+                                               Summary of Stepwise Selection                                                
+
+    Step  Variable Entered  Variable Removed  Number Vars In  Partial R-Square  Model R-Square      C(p)   F Value    Pr > F
+--------  ----------------  ----------------  --------------  ----------------  --------------  --------  --------  --------
+       1  tiempo                                           1            0.7434          0.7434   13.6894     84.01    <.0001
+       2  edad                                             2            0.0209          0.7642   12.3807      2.48    0.1267
+       3  pe                                               3            0.0468          0.8111    6.9526      6.70    0.0154
+       4  pm                                               4            0.0257          0.8368    4.8739      4.10    0.0533
+
+                                                    modelo stepwise                09:19 Sunday, December 13, 2026     5
+
+                                                   The CORR Procedure
+
+                                               2  Variables:  pm       pe
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     pm              31   173.77419     9.16410        5387   155.00000   192.00000
+                     pe              31   169.64516    10.25199        5259   146.00000   186.00000
+
+
+                                        Pearson Correlation Coefficients, N = 31
+                                              Prob > |r| under H0: Rho=0
+
+                                                           pm            pe
+
+                                             pm       1.00000       0.92975
+                                                                     <.0001
+
+                                             pe       0.92975       1.00000
+                                                       <.0001
+                                                      modelo final                 09:19 Sunday, December 13, 2026     6
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: oxigen                                               
+
+                                         Number of Observations Read        31
+                                         Number of Observations Used        31
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   3  690.55086  230.18362     38.64    <.0001
+                          Error                  27  160.83069    5.95669                    
+                          Corrected Total        30  851.38154                               
+
+                               Root MSE             2.44063    R-Square            0.8111
+                               Dependent Mean      47.37581    Adj R-Sq            0.7901
+                               Coeff Var            5.15165
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1  111.71806  10.23509     10.92    <.0001
+                              edad              1   -0.25640   0.09623     -2.66    0.0129
+                              tiempo            1   -2.82538   0.35828     -7.89    <.0001
+                              pe                1   -0.13091   0.05059     -2.59    0.0154
+

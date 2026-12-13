@@ -1,0 +1,23 @@
+                                                   The Jenner System               09:19 Sunday, December 13, 2026     1
+
+                                                 The NPAR1WAY Procedure
+                                   Wilcoxon Scores (Rank Sums) for Variable marmoleo                  
+                                          Classified by Variable tratamiento                          
+
+                 tratamiento         N  Sum of Scores  Expected Under H0  Std Dev Under H0  Mean Score
+                 -----------  --------  -------------  -----------------  ----------------  ----------
+                 control            10        95.0000           205.0000           31.1448      9.5000
+                 a                  10       178.0000           205.0000           31.1448     17.8000
+                 b                  10       322.0000           205.0000           31.1448     32.2000
+                 c                  10       225.0000           205.0000           31.1448     22.5000
+
+                                           Average scores were used for ties.
+
+                                                  Kruskal-Wallis Test   
+
+                                               Statistic           Value
+                                               ---------------  --------
+                                               Chi-Square        20.8129
+                                               DF                      3
+                                               Pr > Chi-Square    0.0001
+

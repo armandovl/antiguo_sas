@@ -1,0 +1,31 @@
+                                     Comparacion de dos tipos de dietas en borregos                                    1
+                                                                                   09:19 Sunday, December 13, 2026
+
+                                                  The TTEST Procedure
+                                                Variable:  ganacia_peso
+
+                 dieta       Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 1                                10     365.5   31.6623   10.0125     320.0     410.0
+                 2                                10     439.5   34.2742   10.8385     395.0     490.0
+                 Diff (1-2)  Pooled                   -74.0000   32.9941   14.7554                    
+                 Diff (1-2)  Satterthwaite            -74.0000             14.7554                    
+
+                 dieta       Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 1                             365.5     342.9     388.1   31.6623   21.7784   57.8030
+                 2                             439.5     415.0     464.0   34.2742   23.5750   62.5714
+                 Diff (1-2)  Pooled         -74.0000    -105.0  -43.0000   32.9941   24.9308   48.7925
+                 Diff (1-2)  Satterthwaite  -74.0000    -105.0  -42.9861                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            18     -5.02    <.0001
+                                 Satterthwaite  Unequal      17.888     -5.02    <.0001
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F         9         9      1.17    0.8172
+

@@ -1,0 +1,46 @@
+                                                   The Jenner System               09:19 Sunday, December 13, 2026     1
+
+                                                   The GLM Procedure
+                                                Class Level Information        
+
+                                         Class          Levels  Values         
+                                         -----------  --------  ---------------
+                                         tratamiento         8  a b c d e f g h
+                                         bloque              6  1 2 3 4 5 6    
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                   The GLM Procedure
+                                             Dependent Variable: respuesta                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                  12  1313.083333   109.423611     18.94    <.0001
+                        Error                  35   202.166667     5.776190                    
+                        Corrected Total        47  1515.250000                                 
+
+                                     R-Square  Coeff Var  Root MSE  respuesta Mean
+                                     --------  ---------  --------  --------------
+                                     0.866579   25.63595  2.403371        9.375000
+
+                          Source             DF    Type I SS  Mean Square   F Value    Pr > F
+                          -----------  --------  -----------  -----------  --------  --------
+                          tratamiento         7  1210.583333   172.940476     29.94    <.0001
+                          bloque              5   102.500000    20.500000      3.55    0.0106
+
+                          Source             DF  Type III SS  Mean Square   F Value    Pr > F
+                          -----------  --------  -----------  -----------  --------  --------
+                          tratamiento         7  1210.583333   172.940476     29.94    <.0001
+                          bloque              5   102.500000    20.500000      3.55    0.0106
+
+                           Contrast         DF  Contrast SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           pregunta1         1   28.5833333   28.5833333      4.95    0.0327
+                           pregunta2         1  883.0500000  883.0500000    152.88    <.0001
+                           pregunta3         1  102.0833333  102.0833333     17.67    0.0002
+                           pregunta4         1  168.2000000  168.2000000     29.12    <.0001
+                           pregunta5         1   16.3333333   16.3333333      2.83    0.1016
+                           pregunta6         1   12.2500000   12.2500000      2.12    0.1542
+

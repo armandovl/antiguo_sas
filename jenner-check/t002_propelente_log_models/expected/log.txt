@@ -1,0 +1,55 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data propelente;
+5          input resistencia edad;
+6          y1=log(resistencia);
+7          x1=log(edad);
+8          cards;
+29         ;
+
+NOTE: The data set WORK.PROPELENTE has 20 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30         proc reg;
+31         title 'Modelo Nivel-Nivel';
+32         model resistencia=edad/clm p;
+33         run;
+34         proc reg;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35         title 'Log-Nivel';
+36         model y1=edad/clm p;
+37         run;
+38         proc reg;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         title 'Modelo Nivel-log';
+40         model resistencia=x1/clm p;
+41         run;
+42         proc reg;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43         title 'log-log';
+44         model y1=x1/clm p;
+45         run;
+46
+47
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
